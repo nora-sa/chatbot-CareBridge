@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16A36A">
+  <meta name="description" content="CareBridge, assistant d'information médicale en français et en tunisien.">
+  <title>CareBridge — Assistant médical</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="CareBridge, accueil">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-copy">
+          <strong>CareBridge</strong>
+          <small>ASSISTANT SANTÉ</small>
+        </span>
+      </a>
+
+      <button class="new-chat" id="newChat" type="button">
+        <span aria-hidden="true">+</span> Nouveau chat
+      </button>
+
+      <nav class="history" aria-label="Conversations de cette session">
+        <div class="history-header">
+          <p class="section-label">Historique</p>
+          <button class="clear-history" id="clearHistory" type="button" hidden>
+            Tout effacer
+          </button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="history-empty">Vos conversations apparaîtront ici.</p>
+        </div>
+        <p class="history-status" id="historyStatus" role="status" aria-live="polite"></p>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p>Historique conservé dans ce navigateur. Évitez les données identifiantes. CareBridge ne remplace pas un professionnel de santé.</p>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <button class="menu-button" id="sidebarToggle" type="button"
+                aria-label="Afficher les conversations" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="header-title">
+          <span class="header-mark brand-mark" aria-hidden="true"><span></span></span>
+          <span class="header-copy">
+            <strong>CareBridge</strong>
+            <small>Assistant médical</small>
+          </span>
+        </div>
+        <label class="language-control">
+          <span class="language-label">Langue</span>
+          <select id="languageSelect" aria-label="Langue de réponse">
+            <option value="auto">Automatique</option>
+            <option value="fr">Français</option>
+            <option value="tn">تونسي</option>
+          </select>
+        </label>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <section class="welcome-panel" aria-labelledby="welcomeTitle">
+            <div class="welcome-content">
+              <p class="eyebrow">CAREBRIDGE <span>·</span> VOTRE ASSISTANT SANTÉ</p>
+              <h1 id="welcomeTitle">Bonjour ! Je suis CareBridge, votre assistant médical intelligent.</h1>
+              <p class="welcome-copy">Comment puis-je vous aider aujourd'hui ?</p>
+              <div class="welcome-languages" aria-label="Français et tunisien">
+                <span>FR&nbsp; Français</span>
+                <span>TN&nbsp; Tunisien</span>
+              </div>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <span class="art-orbit"></span>
+              <span class="art-orbit-secondary"></span>
+              <div class="art-logo"><span class="brand-mark"><span></span></span></div>
+              <div class="art-caption"><strong>CareBridge</strong><span>Information santé</span></div>
+            </div>
+          </section>
+          <section class="topics" aria-labelledby="topicsTitle">
+            <div class="section-heading">
+              <div>
+                <h2 id="topicsTitle">Explorer les sujets</h2>
+                <p>Choisissez une question pour commencer.</p>
+              </div>
+              <span class="suggestion-count">Suggestions</span>
+            </div>
+            <div class="suggestions" aria-label="Suggestions de questions">
+              <button type="button" class="suggestion" data-question="À quoi sert le paracétamol ?">
+                <span class="suggestion-icon" aria-hidden="true">✳</span>
+                <span class="suggestion-text"><strong>Médicaments</strong><small>Paracétamol, indications et précautions</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="suggestion" data-question="Quels sont les symptômes du diabète ?">
+                <span class="suggestion-icon" aria-hidden="true">♡</span>
+                <span class="suggestion-text"><strong>Maladies et symptômes</strong><small>Comprendre les signes et facteurs connus</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="suggestion" data-question="Quelles sont les précautions avec l'ibuprofène ?">
+                <span class="suggestion-icon" aria-hidden="true">＋</span>
+                <span class="suggestion-text"><strong>Précautions santé</strong><small>Informations générales et prévention</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="suggestion" data-question="Chnoua ya3mel paracétamol ?">
+                <span class="suggestion-icon" aria-hidden="true">ت</span>
+                <span class="suggestion-text"><strong>Parler en tunisien</strong><small>Posez votre question en darija tunisienne</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <div class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="question" rows="1" maxlength="2000"
+                    placeholder="Écrivez votre question…" aria-label="Votre question médicale"></textarea>
+          <button id="sendButton" type="submit" aria-label="Envoyer la question">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11.2 21 3l-8.2 18-2.1-7.1L3 11.2 21 3l-10.3 10.9z"/>
+            </svg>
+          </button>
+        </form>
+        <p class="composer-note">Ne partagez pas d'informations permettant de vous identifier. En cas d'urgence, contactez les services d'urgence locaux.</p>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+groq
+faiss-cpu
+numpy
+pandas
+sentence-transformers
+langchain-text-splitters
+datasets
+pypdf
